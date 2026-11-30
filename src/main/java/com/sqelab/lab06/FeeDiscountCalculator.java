@@ -8,18 +8,18 @@ public class FeeDiscountCalculator {
             throw new IllegalArgumentException("Fee cannot be negative");
         }
 
-        int discount = 0;
+        int discountRate = 0;
 
-        if (fee >= 30000 && fee < 60000) {
-            discount = fee * 5 / 100;
-        } else if (fee >= 60000) {
-            discount = fee * 10 / 100;
+        if (fee >= 60000) {
+            discountRate = 10;
+        } else if (fee >= 30000) {
+            discountRate = 5;
         }
 
         if (hasSibling) {
-            discount += fee * 5 / 100;
+            discountRate += 5;
         }
 
-        return discount;
+        return fee * discountRate / 100;
     }
 }
