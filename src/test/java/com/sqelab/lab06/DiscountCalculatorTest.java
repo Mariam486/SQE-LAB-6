@@ -21,5 +21,9 @@ class DiscountCalculatorTest {
     @Test
     void memberGetsExtraFivePercent() {
     assertEquals(900, calculator.calculateDiscount(6000, true));
-}
+    }
+    @Test
+    void memberBelow5000GetsFivePercent() {
+    assertEquals(50, calculator.calculateDiscount(1000, true));
+    }
 }
