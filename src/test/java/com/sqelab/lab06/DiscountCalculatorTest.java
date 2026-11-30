@@ -1,0 +1,16 @@
+package com.sqelab.lab06;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
+import org.junit.jupiter.api.Test;
+
+class DiscountCalculatorTest {
+
+    private final DiscountCalculator calculator = new DiscountCalculator();
+
+    @Test
+    void noDiscountBelow5000() {
+        assertEquals(0, calculator.calculateDiscount(4999, false));
+    }
+}
