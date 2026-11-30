@@ -18,4 +18,8 @@ class DiscountCalculatorTest {
     void tenPercentFor5000OrMore() {
         assertEquals(500, calculator.calculateDiscount(5000, false));
     }
+    @Test
+    void memberGetsExtraFivePercent() {
+    assertEquals(900, calculator.calculateDiscount(6000, true));
+}
 }
