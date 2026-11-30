@@ -41,4 +41,9 @@ class FeeDiscountCalculatorTest {
         assertThrows(IllegalArgumentException.class,
                 () -> calculator.calculateDiscount(-1000, false));
     }
+    @Test
+    void siblingGetsExtraFivePercentOn60000Fee() {
+    FeeDiscountCalculator calculator = new FeeDiscountCalculator();
+    assertEquals(9000, calculator.calculateDiscount(60000, true));
+    }
 }
